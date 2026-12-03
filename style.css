@@ -1,4 +1,25 @@
 /* Layout: hero = pitch on the left, a live chat demo + the salon's calendar on the right; then plain sections on a 1120px column. */
+
+/* Fontet shërbehen nga serveri ynë (public/fonts/), jo nga Google: IP-të e vizitorëve nuk shkojnë te Google.
+   Fonte "variable" (SIL Open Font License): një skedar mbulon të gjitha peshat. latin përmban ë dhe ç. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;
+  src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;
+  src:url(fonts/bricolage-grotesque-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400 600;font-display:swap;
+  src:url(fonts/figtree-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400 600;font-display:swap;
+  src:url(fonts/figtree-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;
+  src:url(fonts/jetbrains-mono-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;
+  src:url(fonts/jetbrains-mono-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
   --paper:#F4F5F2; --surface:#FFFFFF; --ink:#16201B; --muted:#5B665F; --line:#DDE2DC;
   --accent:#C4122F; --accent-ink:#FFFFFF; --accent-soft:#FBE7EA;
@@ -34,7 +55,12 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 nav .links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
 nav .links a{text-decoration:none}
 nav .links a:hover{color:var(--ink)}
-@media (max-width:640px){nav .links{display:none}}
+/* në celular mbetet vetëm "Çmimet"; butoni i formularit bëhet dytësor, demo është veprimi kryesor */
+@media (max-width:640px){
+  nav .links{gap:14px}
+  nav .links a.wide-only{display:none}
+  nav .nav-cta{background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 14px;font-size:14px}
+}
 
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 15px var(--f-body);cursor:pointer;text-decoration:none}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
@@ -143,7 +169,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 .hero h1{margin-top:14px}
 section h2{margin-top:12px}
 .stats + .note{margin-top:20px}
-form.compose{background:none;border:0;padding:10px 12px 12px;border-radius:0}
+form.compose{flex-direction:row;align-items:center;background:none;border:0;padding:10px 12px 12px;border-radius:0}
 #lead .btn{justify-content:center}
 #lead .btn[disabled]{opacity:.6;cursor:progress}
 #lead .note{margin-top:0}
@@ -160,3 +186,14 @@ form.compose{background:none;border:0;padding:10px 12px 12px;border-radius:0}
 .page ul{padding-left:20px}
 .page .btn{margin-top:28px}
 a.logo{text-decoration:none}
+
+/* pas rezervimit në demo: ftesa për pronarin */
+.demo-cta{border-color:var(--accent)}
+.demo-cta[hidden]{display:none}
+.demo-cta p{font-size:14px;color:var(--muted);margin:8px 0 12px}
+.demo-cta .btn{justify-content:center;width:100%}
+/* chip-a që çon diku (jo mesazh te Mira) dhe butoni "Fol me sallonin" */
+.chip.link{text-decoration:none;display:inline-flex;align-items:center}
+.chip.human{border-color:var(--accent);color:var(--accent);font-weight:600}
+/* rreshti mbi formular: çfarë zgjodhe dhe çfarë ndodh pas dërgimit */
+.plan-line{font-size:14px;color:var(--ink);background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0}
